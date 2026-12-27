@@ -64,7 +64,7 @@ header :focus-visible{outline-color:#fff}
 .bm svg{fill:none}.bm[aria-pressed=true]{color:var(--blue)}.bm[aria-pressed=true] svg{fill:currentColor}
 .more{width:100%;color:var(--soft);font-weight:600;font-size:15px;border-top:1px solid var(--line)}
 .group:has(>.more){padding-bottom:0}.group{padding-bottom:6px}
-.blue{color:var(--blue)}.tx{flex:1}.n{display:block;font-size:14px;color:var(--soft);line-height:1.4}.li .tx{padding:10px 0}.li .tx .t{padding:0}.out{white-space:nowrap;color:#7a818d;font-size:.82em;margin-left:4px;font-weight:400}.by{font-size:14px;color:var(--soft);margin:-4px 0 12px}.list>.by{margin:0 0 4px}.stack{display:grid;gap:18px}.list>.by+.row{border:0}.dig .how{font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin:14px 0 0}.act a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #b9bfca;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px;text-decoration:none}
+.blue{color:var(--blue)}.tx{flex:1}.n{display:block;font-size:14px;color:var(--soft);line-height:1.4}.li .tx{padding:10px 0}.li .tx .t{padding:0}.out{white-space:nowrap;color:#7a818d;font-size:.82em;margin-left:4px;font-weight:400}.bars small{display:block;font-size:14px;font-weight:400;color:var(--soft);line-height:1.35}.bars b{text-align:right}.fig b{display:block;font-size:18px}.ptr button:focus-visible,.ptr a:focus-visible{outline:0}.info{flex:none;width:22px;height:22px;min-height:0;border:1px solid #9aa1ad;border-radius:50%;font-size:13px;font-weight:700;color:var(--soft);line-height:1;position:relative}.info::after{content:'';position:absolute;inset:-11px}.info:hover,.info[aria-expanded=true]{border-color:var(--blue);color:var(--blue)}#tip{position:fixed;z-index:9;width:max-content;max-width:min(300px,calc(100vw - 20px));background:#22252c;color:#fff;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6;box-shadow:0 6px 20px rgba(20,24,34,.22)}.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.today .dig{grid-column:2;grid-row:1}.today .group{grid-column:1;grid-row:1}.today .num{grid-column:1/-1;padding:18px}.today .num div{align-items:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}.today .group{display:flex;flex-direction:column}.today .group .more{margin-top:auto}.sec{font-size:21px;letter-spacing:-.03em;margin:36px 0 2px}.sec+p{color:var(--soft);font-size:15px;margin-bottom:16px}.nk{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px}.ko{position:relative;font-size:14px;font-weight:600;color:var(--blue);text-decoration:none;line-height:1.4}.ko:hover{text-decoration:underline}.ko::after{content:'';position:absolute;inset:-9px -6px}.by{font-size:14px;color:var(--soft);margin:-4px 0 12px}.list>.by{margin:0 0 4px}.stack{display:grid;gap:18px}.list>.by+.row{border:0}.dig .how{font-size:14px;font-weight:400;letter-spacing:0;color:var(--soft);margin:14px 0 0}.act a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #b9bfca;border-radius:22px;padding:0 16px;font-weight:600;font-size:15px;text-decoration:none}
 .dig{padding:20px}.dig p{font-size:23px;line-height:1.4;font-weight:700;letter-spacing:-.035em;margin:8px 0 12px}
 ul{padding-left:17px;display:grid;gap:4px;line-height:1.65;color:var(--body)}
 .sub{font-size:14px;color:var(--soft)}
@@ -121,6 +121,7 @@ ul{padding-left:17px;display:grid;gap:4px;line-height:1.65;color:var(--body)}
 .act{display:flex;flex-wrap:wrap;gap:8px}
 .act button{border:1px solid #b9bfca;border-radius:22px;padding:0 18px;font-weight:600;font-size:15px}
 .act button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.today .ch{grid-column:3;grid-row:1}.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}.ph{display:none}@media(hover:none){.pc{display:none}.ph{display:inline}}@media(max-width:1000px){.today{grid-template-columns:repeat(2,minmax(0,1fr))}.today .ch{grid-column:1/-1;grid-row:auto}}@media(max-width:700px){.today{grid-template-columns:minmax(0,1fr);gap:14px}.today>.card{grid-column:1!important;grid-row:auto!important}.today .num div{grid-template-columns:minmax(0,1fr)}.sec{margin-top:28px}}
 @media(max-width:1080px){#frame>.w{grid-template-columns:minmax(0,1fr)}#side{margin-top:18px}#side div{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
 header,#bar,#tabs{padding-inline:14px}#frame{padding:0 14px 40px}
@@ -141,6 +142,7 @@ header,#bar,#tabs{padding-inline:14px}#frame{padding:0 14px 40px}
 <main id="main"><p id="note" aria-live="polite" hidden></p><div id="view"><p class="empty">불러오는 중</p></div></main>
 <aside id="side" class="card" aria-labelledby="st"><h2 id="st">바로가기</h2><div></div></aside>
 </div></div>
+<div id="tip" role="tooltip" hidden></div>
 <dialog id="book" aria-labelledby="bt"><div id="page"></div><button id="shut" type="button">닫기</button></dialog>
 <script>
 {
@@ -149,14 +151,14 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS=['수익화','자동화','새 툴','새 기술'];
 const VIEWS=[['saved','찜한 것'],['todo','해볼 것'],['done','해본 것'],['site','관심 사이트 글']];
 const SITES={
-'GeekNews':['GN','#b8451f','https://news.hada.io','개발자들이 고른 새 기술 소식'],
-'지피터스':['지','#1c7a5a','https://www.gpters.org','AI를 실제 업무에 써본 사람들의 경험담'],
-'Indie Hackers':['IH','#1f3a5c','https://www.indiehackers.com/stories','혼자 사업하는 사람들의 매출 공개 인터뷰'],
-"Ben's Bites":['BB','#6a45c2','https://www.bensbites.com','매일 읽는 해외 AI 소식'],
-'코딩배워 투자하자':['코','#8a5a00','https://maily.so/cobaetoo','코딩과 AI 수익화 뉴스레터'],
-'GitHub 인기':['GH','#24292f','https://github.com/trending','지금 인기 있는 공개 프로젝트'],
-'레딧 ClaudeAI':['r','#c23a12','https://www.reddit.com/r/ClaudeAI/','클로드 사용자들의 이야기'],
-'레딧 AI_Agents':['r','#a3324f','https://www.reddit.com/r/AI_Agents/','AI 에이전트 만드는 사람들의 이야기']};
+'GeekNews':['GN','#b8451f','https://news.hada.io','개발자들이 새 기술과 스타트업 소식을 올리고 추천하는 국내 사이트예요. 해외 소식도 한국어로 요약돼 있어요.'],
+'지피터스':['지','#1c7a5a','https://www.gpters.org','AI를 실제 일에 써본 사람들이 사례를 나누는 국내 커뮤니티예요. 마케팅, 영업, 업무 자동화 후기가 많아요.'],
+'Indie Hackers':['IH','#1f3a5c','https://www.indiehackers.com/stories','혼자나 적은 인원으로 온라인 사업을 하는 사람들이 모인 해외 커뮤니티예요. 매출을 공개한 인터뷰와 실패담이 많아요. 영어예요.'],
+"Ben's Bites":['BB','#6a45c2','https://www.bensbites.com','해외 창업가 벤 토셀이 직접 AI를 써보고 느낀 점을 쓰는 이메일 뉴스레터예요. 영어예요.'],
+'코딩배워 투자하자':['코','#8a5a00','https://maily.so/cobaetoo','국내외에서 돈을 버는 웹과 앱 서비스 사례를 소개하는 한국어 뉴스레터예요.'],
+'GitHub 인기':['GH','#24292f','https://github.com/trending','전 세계 개발자가 만든 프로그램을 공개해 두는 곳이에요. 별은 좋아요와 비슷해요. 설치하기 전에 출처를 꼭 확인하세요.'],
+'레딧 ClaudeAI':['r','#c23a12','https://www.reddit.com/r/ClaudeAI/','해외 게시판 레딧에서 클로드 사용자들이 사용법과 작업물을 나누는 방이에요. 영어예요.'],
+'레딧 AI_Agents':['r','#a3324f','https://www.reddit.com/r/AI_Agents/','해외 게시판 레딧에서 AI 에이전트를 만드는 사람들이 경험을 나누는 방이에요. 영어예요.']};
 const MORE=['#2b6f8a','#7a4a8f','#4a5670','#9a4a2a','#3d6b35'];
 const site=(n,x)=>SITES[n]||[(/^[a-z]/i.test(n)?n.slice(0,2).toUpperCase():n.slice(0,1)),MORE[[...n].reduce((a,c)=>a+c.codePointAt(0),0)%MORE.length],x&&/^https:/.test(x.url||'')?new URL(x.url).origin:'',''];
 const dot=n=>{const s=site(n);return `<i class="dot" aria-hidden="true" style="background:${s[1]};color:#fff">${esc(s[0])}</i>`};
@@ -192,7 +194,7 @@ spark:['#e4eafc','<path d="M72 18l10 28 28 10-28 10-10 28-10-28-28-10 28-10z" fi
 const GUESS=[['video',/영상|유튜브|쇼츠/],['mic',/음성|목소리|받아쓰기/],['audio',/팟캐스트|음악|노래/],['shop',/쇼핑|스토어|판매|상품/],['image',/이미지|사진|디자인|그림/],['calendar',/예약|일정/],['chat',/챗봇|상담|문의|대화/],['bot',/봇|에이전트|영업/],['list',/목록|검색/],['data',/데이터|엑셀|시트/],['doc',/문서|글쓰기|뉴스레터|보고서/],['code',/코드|개발|스킬|오픈소스/]];
 const art=x=>{const k=Object.hasOwn(ART,String(x.art||''))?x.art:(GUESS.find(g=>g[1].test(x.title+' '+x.gist))||[x.cat==='수익화'?'money':'spark'])[0];return `<svg class="art" aria-hidden="true" viewBox="0 0 160 108" preserveAspectRatio="xMidYMid slice" style="background:${ART[k][0]}">${ART[k][1]}</svg>`};
 const BAND='<svg aria-hidden="true" viewBox="0 0 560 200" preserveAspectRatio="xMidYMid slice"><path d="M70 118h52v82H70z" fill="#a9bbe9"/><path d="M142 92h52v108h-52z" fill="#7f9be6"/><path d="M214 58h52v142h-52z" fill="#2350c9"/><rect x="318" y="66" width="180" height="112" rx="9" fill="#1c2f66"/><rect x="329" y="77" width="158" height="90" rx="3" fill="#fff"/><path d="M345 98h70M345 116h110M345 134h90" stroke="#a9bbe9" stroke-width="8"/><path d="M292 178h232l-14 14H306z" fill="#1c2f66"/></svg>';
-$('side').querySelector('div').innerHTML=Object.entries(SITES).map(([n,s])=>`<a href="${s[2]}" target="_blank" rel="noopener">${dot(n)}${esc(n)}</a>`).join('');
+$('side').querySelector('div').innerHTML=Object.entries(SITES).map(([n,s])=>`<a href="${s[2]}" target="_blank" rel="noopener" data-tip="${esc(s[3])}">${dot(n)}${esc(n)}</a>`).join('');
 
 let days=[],marks={},v={k:'day'},open={},limit=10,ready=false,warn='',inside=false,seen=null;
 const busy={};
@@ -205,6 +207,16 @@ const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const short=s=>dt(s).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
 const dotted=s=>two(+s.slice(5,7))+'.'+s.slice(8)+'('+dt(s).toLocaleDateString('ko-KR',{weekday:'short'})+')';
 const all=()=>days.flatMap(d=>d.items.map((x,i)=>({...x,date:d.date,id:x.id||d.date+'-'+(i+1),source:x.source||'기타'})));
+const fx=d=>{const a=days.find(x=>x.date===d)?.fx;return a?.rate>0?a:days.find(x=>x.fx?.rate>0)?.fx};
+const NUM='\\d[\\d,.]*(?:억(?:\\s?\\d[\\d,.]*만)?|만(?:\\s?\\d[\\d,.]*천?)?|천)?',USD=new RegExp('('+NUM+')(?:\\s?~\\s?('+NUM+'))?\\s?달러(?!\\s?\\(약)(\\()?','g');
+const val=t=>{let n=0,m;const re=/([\d,.]+)\s?([억만천]?)/g;while(m=re.exec(t))n+=parseFloat(m[1].replace(/,/g,''))*({억:1e8,만:1e4,천:1e3}[m[2]]||1);return n};
+const krw=n=>{if(n<1e6){const k=Math.round(n/1e3);if(k<1)return Math.round(n/10)*10+'';return (k>=10?Math.floor(k/10)+'만'+(k%10?' ':''):'')+(k%10?k%10+'천':'')}
+  const p=10**Math.max(0,Math.floor(Math.log10(n))-6),w=Math.round(n/1e4/p)*p,e=Math.floor(w/1e4),m=w%1e4;return (e?e.toLocaleString()+'억'+(m?' ':''):'')+(m?m.toLocaleString()+'만':'')};
+const conv=(a,b,rate)=>{let x=val(a),y=b?val(b):0;const u=b&&!/[억만천]/.test(a)&&b.match(/^[\d,.]+([억만천])$/);if(u&&x<parseFloat(b))x*={억:1e8,만:1e4,천:1e3}[u[1]];return '약 '+krw(x*rate)+(y?'~'+krw(y*rate):'')+' 원'};
+const won=(t,d)=>{const f=fx(d);return f?String(t??'').replace(USD,(m,a,b,p)=>(p?m.slice(0,-1):m)+'('+conv(a,b,f.rate)+(p?', ':')')):String(t??'')};
+const only=(t,d)=>{const f=fx(d),m=f&&[...String(t).matchAll(USD)][0];return m?conv(m[1],m[2],f.rate):''};
+const W=(t,d)=>esc(won(t,d));
+const rate=d=>{const f=fx(d);return f?`1달러 ${Math.round(f.rate).toLocaleString()}원 기준(${short(f.date)})`:''};
 const hots=d=>(Array.isArray(d?.hot)?d.hot:[]).map((b,bi)=>({site:b.site,by:b.by||'',items:(Array.isArray(b.items)?b.items:[]).filter(x=>ok(x.url)).map((x,i)=>{
   const f=d.items.findIndex(y=>y.url===x.url),id=f>=0?(d.items[f].id||d.date+'-'+(f+1)):d.date+'-h'+bi+'-'+i;
   return {id,date:d.date,title:x.t,gist:x.g||'',art:x.a,n:x.n||'',url:x.url,source:b.site,ext:f<0}})}));
@@ -214,41 +226,47 @@ const has=(id,k)=>k==='saved'?!!marks[id]?.saved:marks[id]?.stage===k;
 const ok=u=>/^https:\/\//.test(u||'');
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
 const link=(u,t)=>ok(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>${esc(host(u))}</span></a>`:'';
-const pts=a=>Array.isArray(a)&&a.length?'<ul>'+a.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'';
+const pts=(a,d)=>Array.isArray(a)&&a.length?'<ul>'+a.map(t=>`<li>${W(t,d)}</li>`).join('')+'</ul>':'';
 const parts=x=>Array.isArray(x.detail)?x.detail:[];
-const title=x=>x.ext?`<a class="t" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}⁠<span class="out" role="img" aria-label="원문 새 창">↗</span></a>`:`<a class="t" href="#read-${esc(x.id)}">${esc(x.title)}</a>`;
+const title=x=>x.ext?`<a class="t" href="${esc(x.url)}" target="_blank" rel="noopener">${W(x.title,x.date)}⁠<span class="out" role="img" aria-label="원문 새 창">↗</span></a>`:`<a class="t" href="#read-${esc(x.id)}">${W(x.title,x.date)}</a>`;
+const EN=new Set(['Indie Hackers',"Ben's Bites",'GitHub 인기']);
+const kourl=u=>'https://papago.naver.net/website?locale=ko&source=en&target=ko&url='+encodeURIComponent(u);
+const ko=x=>x.ext&&EN.has(x.source)?`<a class="ko" href="${esc(kourl(x.url))}" target="_blank" rel="noopener" aria-label="한글로 보기: ${esc(x.title)}">한글로 보기</a>`:'';
 const bm=x=>`<button type="button" class="bm" data-id="${esc(x.id)}" data-k="saved" aria-pressed="${has(x.id,'saved')}" aria-label="찜: ${esc(x.title)}"><svg aria-hidden="true" width="18" height="20" viewBox="0 0 18 20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 2h12v16l-6-4.5L3 18z"/></svg></button>`;
 const fol=n=>`<button type="button" class="fol" data-fol="${esc(n)}" aria-pressed="${follow.includes(n)}" aria-label="${esc(n)} 관심 사이트">${follow.includes(n)?'관심 중':'+관심'}</button>`;
 const btns=x=>[['saved','찜'],['todo','해볼 것'],['done','해봤음']].map(([k,t])=>`<button type="button" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${has(x.id,k)}">${t}</button>`).join('');
 
 function pack(key,head,xs){
-  const [a,...r]=xs,o=open[key],s=o?r:r.slice(0,2),n=x=>x.n?`<span class="n">${esc(x.n)}</span>`:'';
-  return `<section class="card group">${head}<div class="lead">${art(a)}<div class="tx">${title(a)}${n(a)}</div>${bm(a)}</div>${s.map(x=>`<div class="li"><div class="tx">${title(x)}${n(x)}</div>${bm(x)}</div>`).join('')}${r.length>2?`<button type="button" class="more" data-open="${esc(key)}" aria-expanded="${!!o}">${o?'접기':'더 보기 '+(r.length-2)+'건'}</button>`:''}</section>`}
+  const [a,...r]=xs,o=open[key],s=o?r:r.slice(0,2),n=x=>x.n?`<span class="n">${W(x.n,x.date)}</span>`:'';
+  return `<section class="card group">${head}<div class="lead">${art(a)}<div class="tx">${title(a)}<div class="nk">${n(a)}${ko(a)}</div></div>${bm(a)}</div>${s.map(x=>`<div class="li"><div class="tx">${title(x)}<div class="nk">${n(x)}${ko(x)}</div></div>${bm(x)}</div>`).join('')}${r.length>2?`<button type="button" class="more" data-open="${esc(key)}" aria-expanded="${!!o}">${o?'접기':'더 보기 '+(r.length-2)+'건'}</button>`:''}</section>`}
+const info=n=>site(n)[3]?`<button type="button" class="info" data-tip="${esc(site(n)[3])}" aria-label="${esc(n)} 소개" aria-expanded="false">?</button>`:'';
 const picks=xs=>pack('pick',`<div class="src"><h2 class="lab">오늘 자세히 정리한 글</h2><span>${xs.length}건</span></div>`,xs.map(x=>({...x,n:x.source+(x.figure?', '+x.figure:'')})));
-const board=b=>pack(b.site,`<div class="src">${dot(b.site)}<h2><button type="button" data-go="site-${esc(encodeURIComponent(b.site))}">${esc(b.site)}</button></h2><span></span>${fol(b.site)}</div>${b.by?`<p class="by">${esc(b.by)}</p>`:''}`,b.items);
-const reddit=`<section class="card"><div class="src">${dot('레딧 ClaudeAI')}<h2>레딧</h2></div><p class="sub">레딧은 글을 자동으로 가져올 수 없어서 오늘 인기 글 화면으로 바로 연결해요.</p><div class="act" style="margin-top:12px"><a href="https://www.reddit.com/r/ClaudeAI/top/?t=day" target="_blank" rel="noopener">ClaudeAI ↗</a><a href="https://www.reddit.com/r/AI_Agents/top/?t=day" target="_blank" rel="noopener">AI_Agents ↗</a></div></section>`;
-const digest=g=>g?`<section class="card dig"><h2 class="lab blue">오늘의 핵심 3줄</h2><p>${esc(g.title)}</p>${pts(g.points)}<p class="how">자세히 정리한 글을 AI가 모두 읽고 공통점을 뽑았어요.</p></section>`:'';
+const board=b=>pack(b.site,`<div class="src" data-tip="${esc(site(b.site)[3])}">${dot(b.site)}<h2><button type="button" data-go="site-${esc(encodeURIComponent(b.site))}">${esc(b.site)}</button></h2>${info(b.site)}<span></span>${fol(b.site)}</div>${b.by?`<p class="by">${esc(b.by)}</p>`:''}`,b.items);
+const REDDIT='주제별 방이 있는 해외의 큰 게시판 사이트이에요. ClaudeAI 방은 클로드 사용법, AI_Agents 방은 AI 에이전트 만들기를 다뤄요. 영어예요.';
+const reddit=`<section class="card"><div class="src" data-tip="${REDDIT}">${dot('레딧 ClaudeAI')}<h2>레딧</h2><button type="button" class="info" data-tip="${REDDIT}" aria-label="레딧 소개" aria-expanded="false">?</button></div><p class="sub">레딧은 글을 자동으로 가져올 수 없어서 오늘 인기 글 화면으로 바로 연결해요.</p><div class="act" style="margin-top:12px"><a href="https://www.reddit.com/r/ClaudeAI/top/?t=day" target="_blank" rel="noopener">ClaudeAI ↗</a><a href="https://www.reddit.com/r/AI_Agents/top/?t=day" target="_blank" rel="noopener">AI_Agents ↗</a></div></section>`;
+const digest=(g,d)=>g?`<section class="card dig"><h2 class="lab blue">오늘의 핵심 3줄</h2><p>${W(g.title,d)}</p>${pts(g.points,d)}<p class="how">자세히 정리한 글을 AI가 모두 읽고 공통점을 뽑았어요.</p></section>`:'';
 function chart(xs){
   const s=xs.filter(x=>x.sales&&+x.sales.usd>0).sort((a,b)=>b.sales.usd-a.sales.usd).slice(0,6);if(s.length<2)return '';
-  return `<section class="card"><h2>소개한 사업의 월매출</h2><p class="sub">단위 달러, 본인 주장. 범위는 큰 값으로 그림</p><div class="bars">${s.map(x=>`<button type="button" data-read="${esc(x.id)}"><span>${esc(x.sales.name)}<b>${esc(x.sales.text)}</b></span><i style="width:${(x.sales.usd/s[0].sales.usd*100).toFixed(1)}%"></i></button>`).join('')}</div></section>`}
+  return `<section class="card"><h2>소개한 사업의 월매출</h2><p class="sub">본인 주장. ${esc(rate(s[0].date))}</p><div class="bars">${s.map(x=>`<button type="button" data-read="${esc(x.id)}"><span>${esc(x.sales.name)}<b>${esc(x.sales.text)} 달러<small>${esc(only(x.sales.text+" 달러",x.date))}</small></b></span><i style="width:${(x.sales.usd/s[0].sales.usd*100).toFixed(1)}%"></i></button>`).join('')}</div></section>`}
 function nums(xs){
   const s=xs.filter(x=>x.figure&&!(x.sales&&/달러/.test(x.figure))).slice(0,3);if(!s.length)return '';
-  return `<section class="card num"><h2>숫자로 보는 오늘</h2>${s.map(x=>`<button type="button" data-read="${esc(x.id)}"><strong>${esc(x.figure)}</strong><span class="sub">${esc((x.figureNote||x.title).split('. ')[0])}</span></button>`).join('')}</section>`}
+  return `<section class="card num"><h2>숫자로 보는 오늘</h2><div>${s.map(x=>`<button type="button" data-read="${esc(x.id)}"><strong>${W(x.figure,x.date)}</strong><span class="sub">${W((x.figureNote||x.title).split('. ')[0],x.date)}</span></button>`).join('')}</div></section>`}
 const wide=()=>innerWidth>1000?3:innerWidth>700?2:1;
 let ncol=wide(),place={};
 function home(d){
   const xs=all().filter(x=>x.date===d.date),hb=hots(d).filter(b=>b.items.length).sort((a,b)=>follow.includes(b.site)-follow.includes(a.site)),box=document.createElement('div');box.className='cols';
   if(!xs.length&&!hb.length){$('view').innerHTML=`<section class="card"><p>${esc(d.note||'이날은 고를 만한 글이 없었어요.')}</p></section>`;return}
+  const ch=chart(xs);
+  $('view').innerHTML=`<div class="today${ch?'':' two-up'}">${digest(d.digest,d.date)}${xs.length?picks(xs):''}${ch.replace('class="card"','class="card ch"')}${nums(xs)}</div>${hb.length?`<h2 class="sec">커뮤니티 인기 글</h2><p><span class="pc">이름에 커서를 대면</span><span class="ph">물음표를 누르면</span> 어떤 곳인지 볼 수 있어요.</p>`:''}`;
+  if(!hb.length)return;
   const c=Array.from({length:ncol},()=>{const e=document.createElement('div');e.className='col';box.append(e);return e});
-  $('view').replaceChildren(box);
-  const dg=digest(d.digest);if(dg)c[ncol>1?1:0].insertAdjacentHTML('beforeend',dg);
-  const h=c.map(e=>e.childElementCount?e.lastElementChild.offsetHeight:0);
-  const sig=d.date+ncol;if(place.sig!==sig)place={sig};
-  for(const [k,s] of [['pick',xs.length?picks(xs):''],...hb.slice(0,3).map(b=>[b.site,board(b)]),['chart',chart(xs)],...hb.slice(3).map(b=>[b.site,board(b)]),['num',nums(xs)],['reddit',hb.length?reddit:'']]){if(!s)continue;const i=place[k]??=h.indexOf(Math.min(...h));c[i].insertAdjacentHTML('beforeend',s);h[i]+=c[i].lastElementChild.offsetHeight+18}
+  $('view').append(box);
+  const h=c.map(()=>0),sig=d.date+ncol;if(place.sig!==sig)place={sig};
+  for(const [k,t] of [...hb.map(b=>[b.site,board(b)]),['reddit',reddit]]){const i=place[k]??=h.indexOf(Math.min(...h));c[i].insertAdjacentHTML('beforeend',t);h[i]+=c[i].lastElementChild.offsetHeight+18}
 }
 function list(xs,head,none,side,pre=''){
   const s=xs.slice(0,limit),left=xs.length-s.length;
-  $('view').innerHTML=`<div class="pair${side?'':' one'}"><div class="stack">${pre}<section class="card list"><h2>${esc(head)}</h2>${s.map(x=>`<article class="row">${art(x)}<div>${title(x)}<p class="sub">${esc([v.k==='site'?x.cat:x.source,short(x.date),x.figure||x.n].filter(Boolean).join(', '))}</p>${x.gist?`<p>${esc(x.gist)}</p>`:''}</div>${bm(x)}</article>`).join('')||`<p class="empty">${esc(none)}</p>`}${left>0?`<button type="button" class="more" id="next">더 보기 ${left}건</button>`:''}</section></div>${side||''}</div>`}
+  $('view').innerHTML=`<div class="pair${side?'':' one'}"><div class="stack">${pre}<section class="card list"><h2>${esc(head)}</h2>${s.map(x=>`<article class="row">${art(x)}<div>${title(x)}<p class="sub">${esc([v.k==='site'?x.cat:x.source,short(x.date),won(x.figure||x.n,x.date)].filter(Boolean).join(', '))}</p>${x.gist?`<p>${W(x.gist,x.date)}</p>`:''}${ko(x)}</div>${bm(x)}</article>`).join('')||`<p class="empty">${esc(none)}</p>`}${left>0?`<button type="button" class="more" id="next">더 보기 ${left}건</button>`:''}</section></div>${side||''}</div>`}
 function draw(){
   const f=document.activeElement,sel=f&&f!==document.body&&f.id!=='q'?['k','fol','go','open','read','v'].filter(k=>f.dataset?.[k]).map(k=>`[data-${k}="${CSS.escape(f.dataset[k])}"]`).join('')+(f.dataset?.id?`[data-id="${CSS.escape(f.dataset.id)}"]`:''):'';
   const inBook=$('book').contains(f);
@@ -265,7 +283,7 @@ function draw(){
     const r=xs.filter(x=>x.source===v.v),s=site(v.v,r[0]);
     $('top').innerHTML=`<section class="band" style="background:${s[1]}"><div><i class="dot" aria-hidden="true" style="color:${s[1]}">${esc(s[0])}</i><div><h2>${esc(v.v)}</h2><p>${esc(s[3])}</p>${ok(s[2])?`<a href="${esc(s[2])}" target="_blank" rel="noopener">사이트 가기</a>`:''}${fol(v.v)}</div></div>${BAND}</section>`;
     const hb=days.map(d=>hots(d).find(b=>b.site===v.v&&b.items.length)).find(Boolean);
-    const pre=hb?`<section class="card list"><h2>인기 글</h2><p class="by">${esc(short(hb.items[0].date))} 기준, ${esc(hb.by)}</p>${hb.items.map(x=>`<article class="row">${art(x)}<div>${title(x)}<p class="sub">${esc(x.n)}</p>${x.gist?`<p>${esc(x.gist)}</p>`:''}</div>${bm(x)}</article>`).join('')}</section>`:'';
+    const pre=hb?`<section class="card list"><h2>인기 글</h2><p class="by">${esc(short(hb.items[0].date))} 기준, ${esc(hb.by)}</p>${hb.items.map(x=>`<article class="row">${art(x)}<div>${title(x)}<p class="sub">${W(x.n,x.date)}</p>${x.gist?`<p>${W(x.gist,x.date)}</p>`:''}${ko(x)}</div>${bm(x)}</article>`).join('')}</section>`:'';
     if(r.length||!hb)list(r,'자세히 정리한 글 '+r.length+'건','이 사이트 글이 아직 없어요.',chart(r),pre);else $('view').innerHTML=pre
   }else if(v.k==='my'){
     const ys=[...xs,...hotAll()],r=k=>k==='site'?ys.filter(x=>follow.includes(x.source)):ys.filter(x=>has(x.id,k));
@@ -286,14 +304,14 @@ function read(){
   const id=/^#read-/.test(location.hash)?decodeURIComponent(location.hash.slice(6)):'',x=id&&all().find(x=>x.id===id),b=$('book');
   if(!x){if(b.open)b.close();return}
   const top=b.open&&b.dataset.id===id?$('page').scrollTop:0;b.dataset.id=id;
-  const l=pts(x.summary),row=(t,s)=>s?`<div><dt>${t}</dt><dd>${esc(s)}</dd></div>`:'',i=row('따라 해본다면',x.idea)+row('주의할 점',x.caution);
+  const l=pts(x.summary,x.date),row=(t,s)=>s?`<div><dt>${t}</dt><dd>${W(s,x.date)}</dd></div>`:'',i=row('따라 해본다면',x.idea)+row('주의할 점',x.caution);
   const by=[x.author,/^\d{4}-\d\d-\d\d$/.test(x.published||'')?dt(x.published).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'}):''].filter(Boolean).join(', ');
   $('page').innerHTML=`<div class="meta">${dot(x.source)}<b>${esc(x.source)}</b><span>${esc(x.cat)}, ${esc(short(x.date))}</span></div>
-<h2 id="bt">${esc(x.title)}</h2><div class="act">${btns(x)}</div>
-<div class="two"><div class="body"><p class="big">${esc(x.gist)}</p>${parts(x).map(s=>`<h3>${esc(s.h)}</h3><p>${esc(s.p)}</p>`).join('')}
-${x.money?`<h3>돈이 되는 구조</h3><p>${esc(x.money)}</p>`:''}<p class="sub">원문을 읽고 우리말로 풀어 정리한 내용이에요. 원래 문장은 아래 출처에서 볼 수 있어요.</p></div>
-<div class="r">${art(x)}${x.figure?`<div class="fig"><strong>${esc(x.figure)}</strong><span class="sub">${esc(x.figureNote)}</span></div>`:''}${l||i?`<section class="ai"><h3>AI 요약</h3>${l}${i?`<dl>${i}</dl>`:''}</section>`:''}</div></div>
-<div class="from"><b>출처</b>${link(x.url,x.source)}${ok(x.originUrl)?link(x.originUrl,'원출처 '+x.originName):''}${by?`<span class="sub">${esc(by)}</span>`:''}</div>`;
+<h2 id="bt">${W(x.title,x.date)}</h2><div class="act">${btns(x)}</div>
+<div class="two"><div class="body"><p class="big">${W(x.gist,x.date)}</p>${parts(x).map(s=>`<h3>${W(s.h,x.date)}</h3><p>${W(s.p,x.date)}</p>`).join('')}
+${x.money?`<h3>돈이 되는 구조</h3><p>${W(x.money,x.date)}</p>`:''}<p class="sub">원문을 읽고 우리말로 풀어 정리한 내용이에요. 원래 문장은 아래 출처에서 볼 수 있어요.${/달러/.test(JSON.stringify(x))&&rate(x.date)?' 원화는 '+esc(rate(x.date))+'으로 계산했어요.':''}</p></div>
+<div class="r">${art(x)}${x.figure?`<div class="fig"><strong>${esc(x.figure)}</strong>${only(x.figure,x.date)?`<b>${esc(only(x.figure,x.date))}</b>`:''}<span class="sub">${W(x.figureNote,x.date)}</span></div>`:''}${l||i?`<section class="ai"><h3>AI 요약</h3>${l}${i?`<dl>${i}</dl>`:''}</section>`:''}</div></div>
+<div class="from"><b>출처</b>${link(x.url,x.source)}${ok(x.originUrl)?link(x.originUrl,'원출처 '+x.originName):''}${EN.has(x.source)?`<a href="${esc(kourl(x.url))}" target="_blank" rel="noopener">원문을 한글로 보기<span>파파고</span></a>`:''}${by?`<span class="sub">${esc(by)}</span>`:''}</div>`;
   if(!b.open)b.showModal();$('page').scrollTop=top;
 }
 let base='';
@@ -340,6 +358,20 @@ document.addEventListener('click',e=>{
   else if(d.open){open[d.open]=!open[d.open];draw()}
   else if(d.go)go(d.go);
 });
+const tip=$('tip');let tipOn=null,timer=0,tipY=0;
+const hide=()=>{clearTimeout(timer);tip.hidden=true;if(tipOn){tipOn.removeAttribute('aria-describedby');if(tipOn.matches('.info'))tipOn.setAttribute('aria-expanded','false')}tipOn=null};
+function show(el){
+  if(!el.dataset.tip)return;if(tipOn!==el)hide();clearTimeout(timer);tipOn=el;tipY=scrollY;tip.textContent=el.dataset.tip;tip.hidden=false;el.setAttribute('aria-describedby','tip');
+  const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(10,Math.min(r.left,document.documentElement.clientWidth-w-10))+'px';
+  tip.style.top=(r.bottom+h+12<innerHeight?r.bottom+6:Math.max(6,r.top-h-6))+'px'}
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const el=e.target.closest('[data-tip]');if(tip.contains(e.target)){clearTimeout(timer);return}
+  if(el){if(el.closest('.src')!==tipOn?.closest('.src')||!tipOn?.closest('.src')){clearTimeout(timer);timer=setTimeout(show,150,el.closest('.src')||el)}else clearTimeout(timer)}else if(tipOn||timer){clearTimeout(timer);timer=setTimeout(hide,180)}});
+document.addEventListener('focusin',e=>{const el=e.target.closest('a[data-tip],.info');if(el&&el.matches(':focus-visible')&&!document.documentElement.classList.contains('ptr'))show(el);else if(tipOn&&!tip.contains(e.target)&&!document.documentElement.classList.contains('ptr'))hide()});
+document.addEventListener('keydown',e=>{document.documentElement.classList.remove('ptr');if(e.key==='Escape')hide()},true);
+document.addEventListener('pointerdown',()=>document.documentElement.classList.add('ptr'),true);
+document.addEventListener('click',e=>{const i=e.target.closest('.info');if(i){const on=tipOn===i;if(on)hide();else{show(i);i.setAttribute('aria-expanded','true')}}else if(!tip.contains(e.target))hide()});
+addEventListener('scroll',()=>{if(tipOn&&Math.abs(scrollY-tipY)>40)hide()},{passive:true});
 addEventListener('hashchange',route);addEventListener('popstate',route);
 addEventListener('resize',()=>{const n=wide();if(n!==ncol){ncol=n;if(v.k==='day')draw()}});
 $('book').addEventListener('close',shut);

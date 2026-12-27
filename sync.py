@@ -16,6 +16,8 @@ for path in sys.argv[1:]:
                "items": [{k: x[k] for k in KEYS if k in x} for x in d.get("items") or []]}
         if d.get("digest"):
             day["digest"] = d["digest"]
+        if (d.get("fx") or {}).get("rate"):
+            day["fx"] = {"rate": d["fx"]["rate"], "date": d["fx"].get("date", d["date"])}
         if d.get("hot"):
             day["hot"] = [{"site": b.get("site", ""), "by": b.get("by", ""),
                            "items": [{k: x[k] for k in ("t", "url", "n", "g", "a") if k in x} for x in b.get("items") or []]}
