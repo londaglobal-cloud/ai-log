@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AI 영감 로그</title>
+<meta name="claude:search" content="AI 수익화, 자동화, 새 툴, 새 기술 소식을 매일 최대 10건씩 모아 AI 요약과 함께 보여주는 한국어 스크랩 페이지. 처음에는 3건이 보이고 더 보기로 펼친다. 날짜별로 넘겨 보고, 검색하고, 찜하거나 해볼 것과 해본 것으로 표시한다. 글마다 출처가 적혀 있고, 옆 메뉴에서 수집하는 사이트로 바로 간다. 어두운 바탕에 노랑과 파랑 색 카드가 놓인 화면. 데일리 뉴스 피드, 아이디어 노트, 영감 보드.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="AI 영감 로그">
+<meta name="theme-color" content="#0f1514">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0f1514;--side:#151d1b;--card:#1b2523;--line:#2f3c38;--ink:#e8efec;--soft:#b9c7c1;--mint:#7ee0b8;--yellow:#ffd23f;--blue:#2450cf}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 'Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);padding:28px 16px;display:flex;flex-direction:column;gap:20px}
+aside b{font-size:23px;font-weight:800;letter-spacing:-.04em;padding:0 12px}
+aside label{display:grid;gap:6px;font-size:14px;color:var(--soft);padding:0 12px}
+#q{width:100%;min-height:44px;border:1px solid #45544f;border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--ink)}
+#q::placeholder{color:#93a29c}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;border-radius:8px;background:none;color:var(--soft);padding:0 12px;text-align:left;white-space:nowrap}
+nav button:hover{background:#1f2a27}
+nav button[aria-pressed=true]{background:#24453a;color:#fff;font-weight:500}
+#marks{border-bottom:1px solid var(--line);padding-bottom:16px}
+main{padding:32px clamp(16px,3.4vw,48px) 64px;max-width:1280px;width:100%}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.04em;font-weight:800}
+#cats{display:flex;flex-wrap:wrap;gap:8px}
+#cats button{border:0;border-radius:22px;background:var(--card);padding:0 16px;font-weight:500}
+#cats button[aria-pressed=true]{background:var(--ink);color:#0f1514}
+#note{color:var(--soft);margin-bottom:18px}
+#sites{border-bottom:1px solid var(--line);padding-bottom:18px}
+#sites h2{font-size:14px;font-weight:400;color:var(--soft);padding:0 12px 8px}
+#sites div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#sites a{display:flex;align-items:center;min-height:44px;padding:4px 10px;border:1px solid #45544f;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.3}
+#sites a:hover{background:#24453a}
+@media(max-width:820px){
+#sites{border:0;padding:0}#sites h2{padding:0 0 6px}
+#sites div{display:flex;overflow-x:auto}#sites a{flex:none;padding:4px 14px}
+.app{display:block}
+aside{padding:18px 16px 14px;gap:12px}
+aside b,aside label{padding:0}
+nav{flex-direction:row;overflow-x:auto}nav button{flex:none}
+#marks{border:0;padding:0}
+main{padding-top:22px}
+h1{font-size:27px}}
+</style>
+<div class="app">
+<aside>
+<b>AI 영감 로그</b>
+<label for="q">검색<input id="q" type="search" placeholder="예: 구독, 영상" autocomplete="off"></label>
+<nav id="marks" aria-label="내 표시"></nav>
+<section id="sites" aria-labelledby="st"><h2 id="st">수집하는 곳 바로가기</h2><div></div></section>
+<nav id="days" aria-label="날짜"></nav>
+</aside>
+<main>
+<div class="top"><h1 id="title">불러오는 중</h1><div id="cats" role="group" aria-label="분류"></div></div>
+<p id="note" aria-live="polite" hidden></p>
+<style>
+.rest{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+.day{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.day article:nth-child(1){grid-column:1/-1}
+.day article:only-child{grid-column:1/-1}
+#digest{background:var(--mint);color:#0d211a;border-radius:22px;padding:26px 32px;margin-bottom:18px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:10px 36px;align-items:center}
+#digest h2{font-size:27px;line-height:1.35;letter-spacing:-.04em;font-weight:800}
+#digest div>p{font-size:15px;font-weight:700;margin-bottom:6px}
+ul{margin:0;padding-left:1.1em;display:grid;gap:7px}
+#more{display:block;width:100%;min-height:56px;margin-top:18px;border:1px solid #566760;border-radius:28px;background:none;font-size:17px;font-weight:700}
+#more:hover{background:var(--card)}
+article{flex:1 1 290px;background:var(--card);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;--c:var(--mint)}
+article .cat{font-size:15px;font-weight:700;color:var(--c);display:flex;justify-content:space-between;gap:12px}
+article .cat span+span{font-weight:400;color:var(--soft)}
+article h2{font-size:21px;line-height:1.42;letter-spacing:-.03em;font-weight:700}
+.fig{font-size:clamp(34px,4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.05em}
+.fig small{display:block;font-size:14px;font-weight:400;letter-spacing:0;margin-top:8px;line-height:1.4}
+dl{margin:0;display:grid;gap:12px}dt{font-size:14px;font-weight:700;color:var(--c)}dd{margin:0}
+.act{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:8px}
+.act button{border:1px solid currentColor;border-radius:22px;background:none;padding:0 15px;font-size:15px;font-weight:500}
+.act button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#0f1514}
+.src{border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);padding-top:12px;display:grid;gap:2px;font-size:15px}
+.src b{font-size:14px;color:var(--c)}
+.src a{color:inherit;font-weight:500;padding:5px 0;text-underline-offset:4px;justify-self:start}
+.src a span{font-weight:400;margin-left:8px;display:inline-block}
+.day article:nth-child(1){background:var(--yellow);color:#17200f;--c:#17200f!important;padding:32px}
+.day article:nth-child(1) h2{font-size:27px;font-weight:800}
+.day article:nth-child(1) .fig{font-size:clamp(44px,7vw,74px)}
+.day article:nth-child(1) .cat span,.day article:nth-child(2) .cat span{color:inherit}
+.day article:nth-child(1) dl{background:#fff;border-radius:14px;padding:18px 20px}
+.day article:nth-child(1) button[aria-pressed=true]{background:#17200f;border-color:#17200f;color:#fff}
+.day article:nth-child(2){background:var(--blue);color:#fff;--c:#fff!important;padding:32px}
+.day article:nth-child(2) button[aria-pressed=true]{background:#fff;border-color:#fff;color:#14307f}
+.day article:nth-child(-n+2) :focus-visible{outline-color:#0f1514}
+.empty{color:var(--soft);font-size:18px;padding:48px 0}
+@media(max-width:600px){article,.day article:nth-child(-n+2){padding:22px;flex-basis:100%}#digest{padding:22px}#digest h2{font-size:23px}}
+@media(min-width:1000px){.day article:nth-child(1) dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;padding:22px 24px}.day article:nth-child(1) dl>div:first-child{grid-row:span 3}}
+@media(max-width:700px){.day,#digest{grid-template-columns:minmax(0,1fr)}.day article:nth-child(1){grid-column:auto}}
+</style>
+<section id="digest" hidden></section>
+<div id="list" class="day"></div>
+<div id="rest" class="rest"></div>
+<button id="more" type="button" hidden></button>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CATS=['전체','수익화','자동화','새 툴','새 기술'];
+const COL={'수익화':'#ff9e8a','자동화':'#ffcf70','새 툴':'#7ee0b8','새 기술':'#9fc4ff'};
+const SITES=[['GeekNews','https://news.hada.io'],['지피터스','https://www.gpters.org'],['Indie Hackers','https://www.indiehackers.com/stories'],["Ben's Bites",'https://www.bensbites.com'],['코딩배워 투자하자','https://maily.so/cobaetoo'],['GitHub 인기','https://github.com/trending'],['레딧 ClaudeAI','https://www.reddit.com/r/ClaudeAI/'],['레딧 AI_Agents','https://www.reddit.com/r/AI_Agents/']];
+document.querySelector('#sites div').innerHTML=SITES.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join('');
+const VIEWS=[['saved','찜한 것'],['todo','해볼 것'],['done','해본 것']];
+let days=[],marks={},view='day',day='',cat='전체',open=false,ready=false;
+const busy={};
+const two=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const long=s=>dt(s).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+const short=s=>(s===today()?'오늘, ':'')+dt(s).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'short'});
+const all=()=>days.flatMap(d=>d.items.map((x,i)=>({...x,date:d.date,id:x.id||d.date+'-'+(i+1)})));
+const say=t=>{$('note').textContent=t||'';$('note').hidden=!t};
+const has=(id,k)=>k==='saved'?!!marks[id]?.saved:marks[id]?.stage===k;
+
+const ok=u=>/^https:\/\//.test(u||'');
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return ''}};
+const link=(u,t)=>ok(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}<span>${esc(host(u))}</span></a>`:'';
+const src=x=>{
+  const by=[x.author,/^\d{4}-\d\d-\d\d$/.test(x.published||'')?dt(x.published).toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'}):''].filter(Boolean).join(', ');
+  return `<div class="src"><b>출처</b>${link(x.url,x.source)}${ok(x.originUrl)?link(x.originUrl,'원출처 '+x.originName):''}${by?`<p>${esc(by)}</p>`:''}</div>`};
+const pts=a=>Array.isArray(a)&&a.length?'<ul>'+a.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'';
+function card(x){
+  const b=(k,t)=>`<button type="button" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${has(x.id,k)}">${t}</button>`;
+  const row=(t,v)=>v?`<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`:'';
+  return `<article style="${COL[x.cat]&&!x.big?'--c:'+COL[x.cat]:''}"><div class="cat"><span>${esc(x.cat)}</span>${view==='day'&&!$('q').value.trim()?'':`<span>${esc(short(x.date))}</span>`}</div>
+${x.figure?`<div class="fig">${esc(x.figure)}${x.figureNote?`<small>${esc(x.figureNote)}</small>`:''}</div>`:''}
+<h2>${esc(x.title)}</h2>
+<dl>${pts(x.summary)?`<div><dt>AI 요약</dt><dd>${pts(x.summary)}</dd></div>`:`<div><dt>AI 요약</dt><dd>${esc(x.gist)}</dd></div>`}${row('돈이 되는 구조',x.money)}${row('따라 해본다면',x.idea)}${row('주의할 점',x.caution)}</dl>
+${src(x)}
+<div class="act">${b('saved','찜')}${b('todo','해볼 것')}${b('done','해봤음')}</div></article>`;
+}
+function draw(){
+  const f=document.activeElement,key=f?.dataset?.k?[f.dataset.id,f.dataset.k]:null,nk=f?.dataset?.nav;
+  const items=all(),q=$('q').value.trim().toLowerCase();
+  $('marks').innerHTML=VIEWS.map(([k,t])=>`<button type="button" data-nav="v:${k}" aria-pressed="${!q&&view===k}"><span>${t}</span><span>${items.filter(x=>has(x.id,k)).length}</span></button>`).join('');
+  $('days').innerHTML=days.map(d=>`<button type="button" data-nav="d:${esc(d.date)}" aria-pressed="${!q&&view==='day'&&day===d.date}"><span>${esc(short(d.date))}</span><span>${d.items.length}</span></button>`).join('');
+  $('cats').innerHTML=CATS.map(c=>`<button type="button" data-nav="c:${c}" aria-pressed="${cat===c}">${c}</button>`).join('');
+  if(!ready)return;
+  let rows,title,none;
+  if(q){rows=items.filter(x=>[x.title,x.gist,...(Array.isArray(x.summary)?x.summary:[]),x.money,x.idea,x.source,x.author,x.originName,x.cat,x.figure].join(' ').toLowerCase().includes(q));title='검색 결과 '+rows.length+'건';none='찾는 글이 없어요. 다른 단어로 검색해 보세요.'}
+  else if(view==='day'){const d=days.find(d=>d.date===day);rows=items.filter(x=>x.date===day);title=day?long(day):'첫 글을 기다리는 중';none=d?(d.note||'이날은 고를 만한 글이 없었어요.'):'매일 아침 8시까지 새 글이 올라와요.'}
+  else{rows=items.filter(x=>has(x.id,view));title=VIEWS.find(v=>v[0]===view)[1];none='아직 없어요. 글 아래 버튼을 누르면 여기에 모여요.'}
+  if(cat!=='전체'){rows=rows.filter(x=>x.cat===cat);if(!rows.length)none=cat+' 글이 없어요.'}
+  $('title').textContent=title;
+  const plain=!q&&view==='day'&&cat==='전체',g=plain&&days.find(d=>d.date===day)?.digest;
+  $('digest').hidden=!g;
+  if(g)$('digest').innerHTML=`<div><p>오늘의 AI 요약</p><h2>${esc(g.title)}</h2></div>${pts(g.points)}`;
+  const first=!q&&view==='day'?3:12,shown=open?rows:rows.slice(0,first),left=rows.length-first;
+  $('list').className=plain?'day':'rest';
+  $('list').innerHTML=rows.length?shown.slice(0,plain?3:shown.length).map(card).join(''):`<p class="empty">${esc(none)}</p>`;
+  $('rest').innerHTML=plain?shown.slice(3).map(card).join(''):'';
+  $('more').hidden=left<=0;
+  $('more').textContent=open?'접기':'더 보기, '+left+'개 더 있어요';
+  $('more').setAttribute('aria-expanded',open);
+  const again=key?[...document.querySelectorAll('[data-k]')].find(b=>b.dataset.id===key[0]&&b.dataset.k===key[1]):nk?[...document.querySelectorAll('[data-nav]')].find(b=>b.dataset.nav===nk):null;
+  again?.focus({preventScroll:true});
+}
+function late(){
+  const n=new Date();
+  if(ready&&days.length&&days[0].date<today()&&n.getHours()*60+n.getMinutes()>510)say('오늘 글이 아직 안 올라왔어요. 가장 최근 날짜를 보여드려요.');else say('');
+}
+const KEY='ai-log-marks';
+const local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const keep=(id,m)=>{try{localStorage.setItem(KEY,JSON.stringify({...local(),[id]:m}));return true}catch(e){return false}};
+const store=window.claude?.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
+async function mark(id,k){
+  if(busy[id])return;
+  const old=marks[id]||{},m={saved:!!old.saved,stage:old.stage||''};
+  if(k==='saved')m.saved=!m.saved;else m.stage=m.stage===k?'':k;
+  busy[id]=1;marks={...marks,[id]:m};draw();
+  let done=false;
+  try{const d=await Promise.race([store,new Promise(f=>setTimeout(f,4000,null))]);if(d){await d.doc('marks/'+id).set(m);done=true}}catch(e){}
+  if(!done&&!keep(id,m)){marks={...marks,[id]:old};draw();say('이 브라우저에서는 표시를 저장할 수 없어요.')}
+  delete busy[id];
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='more'){open=!open;draw();if(!open)$('title').scrollIntoView();return}
+  if(b.dataset.k)return mark(b.dataset.id,b.dataset.k);
+  const [t,v]=(b.dataset.nav||'').split(/:(.*)/s);
+  if(t==='c')cat=v;else if(t==='v'){view=v;$('q').value=''}else if(t==='d'){view='day';day=v;$('q').value=''}else return;
+  open=false;draw();if(t!=='c')scrollTo(0,0);
+});
+$('q').addEventListener('input',()=>{open=false;draw()});
+draw();
+function load(list){
+  const top=days[0]?.date;
+  days=list.filter(d=>d&&/^\d{4}-\d\d-\d\d$/.test(d.date)).map(d=>({...d,items:Array.isArray(d.items)?d.items:[]})).sort((a,b)=>a.date<b.date?1:-1);
+  if(!day||day===top||!days.some(d=>d.date===day))day=days[0]?.date||'';
+  ready=true;draw();late();
+}
+marks=local();
+(async()=>{
+  const file=fetch('days.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!ready)load(j)}).catch(()=>{});
+  const fail=async()=>{await file;if(!ready){$('title').textContent='글을 불러오지 못했어요';say('인터넷 연결을 확인하고 페이지를 새로고침해 주세요.')}};
+  const slow=setTimeout(fail,10000);
+  const db=await store;
+  if(!db){await fail();return}
+  db.collection('days').orderBy('date','desc').limit(1000).onSnapshot(s=>{
+    if(s.metadata.fromCache&&!s.docs.length)return;
+    if(!s.docs.length&&days.length)return;
+    clearTimeout(slow);load(s.docs.map(d=>d.data()));
+  },fail);
+  db.collection('marks').onSnapshot(s=>{const m=local();s.docs.forEach(d=>m[d.id]=d.data());for(const id in busy)m[id]=marks[id];marks=m;draw()},()=>{});
+})();
+}
+</script>
+</body>
+</html>
