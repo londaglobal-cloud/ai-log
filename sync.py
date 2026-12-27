@@ -3,7 +3,7 @@ import datetime, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 out = os.path.join(here, "days.json")
 KEYS = ("id", "cat", "figure", "figureNote", "title", "gist", "summary", "detail", "money", "idea", "caution",
-        "source", "url", "author", "published", "originName", "originUrl")
+        "source", "url", "author", "published", "originName", "originUrl", "art", "sales")
 days = {}
 for path in sys.argv[1:]:
     for line in open(path, encoding="utf-8"):
@@ -16,6 +16,10 @@ for path in sys.argv[1:]:
                "items": [{k: x[k] for k in KEYS if k in x} for x in d.get("items") or []]}
         if d.get("digest"):
             day["digest"] = d["digest"]
+        if d.get("hot"):
+            day["hot"] = [{"site": b.get("site", ""), "by": b.get("by", ""),
+                           "items": [{k: x[k] for k in ("t", "url", "n", "g", "a") if k in x} for x in b.get("items") or []]}
+                          for b in d["hot"]]
         days[d["date"]] = day
 new = [days[k] for k in sorted(days, reverse=True)]
 old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else []
