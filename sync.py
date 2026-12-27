@@ -3,7 +3,7 @@ import datetime, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 out = os.path.join(here, "days.json")
 KEYS = ("id", "cat", "figure", "figureNote", "title", "gist", "summary", "detail", "money", "idea", "caution",
-        "source", "url", "author", "published", "originName", "originUrl", "art", "sales")
+        "source", "url", "author", "published", "originName", "originUrl", "art", "sales", "make", "biz")
 days = {}
 for path in sys.argv[1:]:
     for line in open(path, encoding="utf-8"):
