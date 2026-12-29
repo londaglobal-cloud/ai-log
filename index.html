@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>AI 뉴스레터</title>
-<meta name="claude:search" content="AI 수익화, 자동화, 새 툴, 새 기술 소식을 매일 최대 10건씩 모아 보여주는 한국어 뉴스 페이지. 포털 뉴스처럼 연한 회색 바탕에 흰 카드로 사이트별 기사를 묶고, AI 요약과 월매출 비교 그래프를 함께 보여준다. 글을 누르면 긴 설명과 출처가 열린다. 분류, 사이트, 지난 날짜로 넘겨 보고 검색하며, 찜하거나 해볼 것과 해본 것으로 표시한다. 데일리 뉴스 피드, 아이디어 스크랩, 뉴스레터.">
+<meta name="claude:search" content="AI 수익화, 자동화, 새 툴, 새 기술 소식을 매일 최대 10건씩 모아 보여주는 한국어 뉴스 페이지. 글을 주제별 색 띠로 묶고 주제 그림과 핵심 숫자, AI 요약을 함께 보여준다. 글을 누르면 긴 설명과 출처가 열린다. 분류, 사이트, 지난 날짜로 넘겨 보고 검색하며, 찜하거나 해볼 것과 해본 것으로 표시한다. 데일리 뉴스 피드, 아이디어 스크랩, 뉴스레터.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="AI 뉴스레터">
-<meta name="theme-color" content="#2350c9">
+<meta name="theme-color" content="#17171c">
 <link rel="stylesheet" href="fonts.css">
 <style>
-:root{color-scheme:light;--blue:#2350c9;--ink:#1c1e22;--soft:#5d636e;--line:#e9ebef;--bg:#eceef2;--body:#3b4049}
+:root{color-scheme:light;--blue:#1d3f9e;--ink:#17171c;--soft:#50505a;--line:#d9d9e0;--bg:#fff;--body:#3b4049}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
@@ -131,6 +131,44 @@ header,#bar,#tabs{padding-inline:14px}#frame{padding:0 14px 40px}
 .band{flex-direction:column;margin-top:16px}.band>div{padding:22px 18px}.band svg{flex:none;height:120px}
 .list{padding:4px 18px}.row{gap:14px;padding:16px 0}.row .art{width:92px;height:66px}.row .t{font-size:17px}.row p:not(.sub){display:none}
 #book{width:100vw;height:100dvh;border-radius:0;margin:0}.two{grid-template-columns:minmax(0,1fr);gap:22px}.two .r .art{display:none}}
+/* 주제별로 묶은 화면 */
+.w{max-width:1072px}
+body{font-size:18px;line-height:1.65}
+header{background:#17171c}#home{font-size:26px}#hits{font-size:16px;color:#d3d3da}#hits b{color:#fff}
+#tabs{background:#17171c;border-color:#17171c;color:#e4e4ea}#tabs button{font-size:18px}
+#tabs button:hover{color:#fff}#tabs button[aria-current]{color:#fff;box-shadow:inset 0 -3px #fff}#tabs :focus-visible{outline-color:#fff}
+#frame>.w{grid-template-columns:minmax(0,1fr)}
+.card{border:1px solid var(--line);border-radius:14px}
+.sub,.n,.src>span,.by,.how,.bars small,.date,.lv,.ko,.area h3 span{font-size:16px}
+.src h2{font-size:21px}.lead .t{font-size:20px}.li .t{font-size:18px}.fol,.more,.bars button,.act button,.from,.meta{font-size:16px}
+.sec{font-size:27px;letter-spacing:-.03em}.area>h3{font-size:21px}
+#side{margin-top:28px;padding:22px 24px}#side h2{font-size:21px}#side div{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0 16px}#side h3{grid-column:1/-1}#side a{font-size:17px}
+body.home #frame{padding:0 0 56px}body.home #frame>.w{display:block;max-width:none}
+.in{max-width:1120px;margin-inline:auto}body.home #note,body.home #side{width:min(1072px,calc(100% - 36px));margin-inline:auto}body.home #note{margin-block:18px}
+body.home #view>.card{max-width:1120px;margin:28px auto}
+.in{padding-inline:24px}.in,body.home #side{box-sizing:border-box}
+.hero{background:#17171c;color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:20px 64px;padding-block:38px 48px}
+.hero .day{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;color:#d3d3da}
+.hero .day div{display:flex;align-items:center;gap:20px}.hero .day button{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.hero h2{font-size:clamp(31px,3.6vw,42px);line-height:1.3;font-weight:800;letter-spacing:-.04em}
+.hero ul{color:#fff;font-size:19px;gap:10px;padding-left:22px}.hero :focus-visible{outline-color:#fff}
+.topic{background:var(--tb)}.topic .in{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 40px;padding-block:44px}
+.topic h2{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.04em;color:var(--ti)}.topic h2 span{display:block;font-size:18px;font-weight:500;letter-spacing:0}
+.posts{display:grid;gap:34px}
+.post{display:grid;grid-template-columns:184px minmax(0,1fr) 176px 44px;grid-template-areas:"a t f b" "a g f b";grid-template-rows:auto 1fr;gap:4px 24px}
+.post .art{grid-area:a;width:100%;height:auto;aspect-ratio:160/108;border-radius:12px}
+.post h3{grid-area:t;font-size:25px;line-height:1.4}.post h3 .t{font-weight:700;letter-spacing:-.035em}.post h3 .t:hover{color:var(--ti)}
+.post .g{grid-area:g;display:grid;gap:4px;align-content:start}.post .g>p{color:#35353d}
+.post .f{grid-area:f;font-size:16px;line-height:1.45;color:var(--soft)}.post .f b{display:block;font-size:24px;line-height:1.4;font-weight:800;letter-spacing:-.03em;color:var(--ti)}
+.post .bm{grid-area:b;margin:0;color:var(--soft)}.post .bm[aria-pressed=true]{color:var(--ti)}
+.post .lv,.post .n{color:var(--soft)}
+@media(max-width:1000px){.topic .in{grid-template-columns:minmax(0,1fr)}.topic h2 span{display:inline;margin-left:8px}.hero .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+#home{font-size:23px}#hits{font-size:15px}#tabs .w{gap:18px;justify-content:flex-start}#tabs button{font-size:17px}
+.in{padding-inline:18px}.hero .in{padding-block:22px 32px}.hero ul{font-size:18px}.topic .in{padding-block:30px}.topic h2{font-size:29px}
+.post{grid-template-columns:104px minmax(0,1fr) 44px;grid-template-areas:"a t b" "g g g" "f f f";grid-template-rows:auto;gap:8px 14px}
+.post h3{font-size:21px}.post .f b{display:inline;font-size:20px;margin-right:8px}.post .bm{margin-right:-12px}
+.row .t{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -280,16 +318,20 @@ function nums(xs){
   return `<section class="card num"><h2>숫자로 보는 오늘</h2><div>${s.map(x=>`<button type="button" data-read="${esc(x.id)}"><strong>${W(x.figure,x.date)}</strong><span class="sub">${W((x.figureNote||x.title).split('. ')[0],x.date)}</span></button>`).join('')}</div></section>`}
 const wide=()=>innerWidth>1000?3:innerWidth>700?2:1;
 let ncol=wide(),place={};
+const TONE={'수익화':['#e6f3e4','#1f5e1c'],'자동화':['#e8eefc','#1d3f9e'],'새 툴':['#fdf0dc','#80480a'],'새 기술':['#f3eafa','#5d2a8a']};
+const topic=(c,l)=>{const [b,i]=TONE[c]||['#eeeef2','#35353d'];return `<section class="topic" style="--tb:${b};--ti:${i}"><div class="in"><h2>${esc(c)}<span>${l.length}건</span></h2><div class="posts">${l.map(post).join('')}</div></div></section>`};
+const post=x=>{const w=only(x.figure||'',x.date);return `<article class="post">${art(x)}<h3>${title(x)}</h3><div class="g">${x.gist?`<p>${W(x.gist,x.date)}</p>`:''}<div class="nk"><span class="n">${esc(x.source)}</span>${lv(x)}</div></div>${x.figure?`<p class="f"><b>${esc(x.figure)}</b>${[w,(x.figureNote||'').split('. ')[0]].filter(Boolean).map(esc).join(', ')}</p>`:''}${bm(x)}</article>`};
+const hero=(d,nav)=>`<section class="hero"><div class="in"><div class="day"><span>${d?esc(dt(d.date).toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'})):'첫 글을 기다리는 중'}</span><div>${nav}</div></div><h2>${d?.digest?W(d.digest.title,d.date):'오늘의 AI 소식'}</h2>${d?.digest?pts(d.digest.points,d.date):''}</div></section>`;
 function home(d){
   const xs=all().filter(x=>x.date===d.date),hb=hots(d).filter(b=>b.items.length).sort((a,b)=>follow.includes(b.site)-follow.includes(a.site));
   if(!xs.length&&!hb.length){$('view').innerHTML=`<section class="card"><p>${esc(d.note||'이날은 고를 만한 글이 없었어요.')}</p></section>`;return}
-  const ch=chart(xs);
-  $('view').innerHTML=`<div class="today${ch?'':' two-up'}">${digest(d.digest,d.date)}${xs.length?picks(xs):''}${ch.replace('class="card"','class="card ch"')}${nums(xs)}</div>${hb.length?`<h2 class="sec">커뮤니티 인기 글</h2><p><span class="pc">이름에 커서를 대면</span><span class="ph">물음표를 누르면</span> 어떤 곳인지 볼 수 있어요.</p>`:''}`;
+  const known=CATS.map(c=>[c,xs.filter(x=>x.cat===c)]),rest=xs.filter(x=>!CATS.includes(x.cat));if(rest.length)known.push(['그 밖',rest]);
+  $('view').innerHTML=known.filter(([,l])=>l.length).map(([c,l])=>topic(c,l)).join('')+(hb.length?`<div class="in" id="hot"><h2 class="sec">커뮤니티 인기 글</h2><p><span class="pc">이름에 커서를 대면</span><span class="ph">물음표를 누르면</span> 어떤 곳인지 볼 수 있어요.</p></div>`:'');
   if(!hb.length)return;
   const sig=d.date+ncol;if(place.sig!==sig)place={sig};
   for(const [name,note,l] of [['국내','한국어로 바로 읽을 수 있어요.',hb.filter(b=>KR.has(b.site)).map(b=>[b.site,board(b)])],['해외','원문은 영어예요.',[...hb.filter(b=>!KR.has(b.site)).map(b=>[b.site,board(b)]),['reddit',reddit]]]]){
     if(!l.length)continue;
-    const sec=document.createElement('section'),box=document.createElement('div');sec.className='area';sec.innerHTML=`<h3>${name}<span>${note}</span></h3>`;box.className='cols';sec.append(box);$('view').append(sec);
+    const sec=document.createElement('section'),box=document.createElement('div');sec.className='area';sec.innerHTML=`<h3>${name}<span>${note}</span></h3>`;box.className='cols';sec.append(box);$('hot').append(sec);
     const c=Array.from({length:ncol},()=>{const e=document.createElement('div');e.className='col';box.append(e);return e}),h=c.map(()=>0);
     for(const [k,t] of l){const i=place[k]??=h.indexOf(Math.min(...h));c[i].insertAdjacentHTML('beforeend',t);h[i]+=c[i].lastElementChild.offsetHeight+18}
   }
@@ -304,7 +346,7 @@ function draw(){
   const cur=q?'':v.k==='day'?(!v.v||v.v===days[0]?.date?'':'past'):v.k==='cat'?'cat-'+v.v:v.k==='my'?'my-saved':v.k==='past'?'past':v.k==='board'?'board':'none';
   $('tabs').firstElementChild.innerHTML=[['','전체'],...CATS.map(c=>['cat-'+c,c]),['my-saved','찜'],['board','만들기'],['past','지난 호']].map(([g,t])=>`<button type="button" data-go="${g||'home'}" ${!q&&cur===g?'aria-current="page"':''}>${t}</button>`).join('');
   if(!ready)return;
-  $('top').innerHTML='';
+  $('top').innerHTML='';document.body.classList.toggle('home',!q&&v.k==='day');
   if(q){
     const r=[...xs,...hotAll()].filter(x=>[x.title,x.gist,...(Array.isArray(x.summary)?x.summary:[]),...parts(x).flatMap(s=>[s.h,s.p]),x.money,x.idea,x.source,x.author,x.originName,x.cat,x.figure].join(' ').toLowerCase().includes(q));
     $('top').innerHTML='<div style="height:20px"></div>';list(r,'검색 결과 '+r.length+'건','찾는 글이 없어요. 다른 단어로 검색해 보세요.')
@@ -325,7 +367,7 @@ function draw(){
     $('view').innerHTML=`<section class="card list past"><h2>지난 호</h2>${days.map(d=>`<div class="li"><a class="t" href="#day-${esc(d.date)}"><span class="sub">${esc(short(d.date))}, ${d.items.length}건</span><b>${esc(d.digest?.title||d.items[0]?.title||d.note||'글 없음')}</b></a></div>`).join('')||'<p class="empty">아직 없어요.</p>'}</section>`
   }else{
     const i=Math.max(0,days.findIndex(d=>d.date===v.v)),d=days[i];
-    $('top').innerHTML=`<div class="date"><h2>${d?dotted(d.date):'첫 글을 기다리는 중'}</h2><div>${days[i+1]?`<button type="button" data-go="day-${esc(days[i+1].date)}">이전 날</button>`:''}${i>0?`<button type="button" data-go="${i===1?'home':'day-'+esc(days[i-1].date)}">다음 날</button>`:'<span style="align-self:center">매일 아침 7시 새 소식</span>'}</div></div>`;
+    $('top').innerHTML=hero(d,`${days[i+1]?`<button type="button" data-go="day-${esc(days[i+1].date)}">이전 날</button>`:''}${i>0?`<button type="button" data-go="${i===1?'home':'day-'+esc(days[i-1].date)}">다음 날</button>`:'<span>매일 아침 7시 새 소식</span>'}`);
     if(d)home(d);else $('view').innerHTML='<section class="card"><p>매일 아침 7시까지 새 글이 올라와요.</p></section>'
   }
   if($('book').open)read();
