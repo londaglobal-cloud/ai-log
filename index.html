@@ -325,8 +325,8 @@ function draw(){
     $('view').innerHTML=`<section class="card list past"><h2>지난 호</h2>${days.map(d=>`<div class="li"><a class="t" href="#day-${esc(d.date)}"><span class="sub">${esc(short(d.date))}, ${d.items.length}건</span><b>${esc(d.digest?.title||d.items[0]?.title||d.note||'글 없음')}</b></a></div>`).join('')||'<p class="empty">아직 없어요.</p>'}</section>`
   }else{
     const i=Math.max(0,days.findIndex(d=>d.date===v.v)),d=days[i];
-    $('top').innerHTML=`<div class="date"><h2>${d?dotted(d.date):'첫 글을 기다리는 중'}</h2><div>${days[i+1]?`<button type="button" data-go="day-${esc(days[i+1].date)}">이전 날</button>`:''}${i>0?`<button type="button" data-go="${i===1?'home':'day-'+esc(days[i-1].date)}">다음 날</button>`:'<span style="align-self:center">매일 아침 8시 새 소식</span>'}</div></div>`;
-    if(d)home(d);else $('view').innerHTML='<section class="card"><p>매일 아침 8시까지 새 글이 올라와요.</p></section>'
+    $('top').innerHTML=`<div class="date"><h2>${d?dotted(d.date):'첫 글을 기다리는 중'}</h2><div>${days[i+1]?`<button type="button" data-go="day-${esc(days[i+1].date)}">이전 날</button>`:''}${i>0?`<button type="button" data-go="${i===1?'home':'day-'+esc(days[i-1].date)}">다음 날</button>`:'<span style="align-self:center">매일 아침 7시 새 소식</span>'}</div></div>`;
+    if(d)home(d);else $('view').innerHTML='<section class="card"><p>매일 아침 7시까지 새 글이 올라와요.</p></section>'
   }
   if($('book').open)read();
   if(sel)(inBook?$('page'):document).querySelector(sel)?.focus({preventScroll:true});
