@@ -392,7 +392,7 @@ function shut(){
   const clear=()=>{if(/^#(read|make)-/.test(location.hash)&&!b.open){history.replaceState(null,'',location.pathname+location.search+(base?'#'+base:''));route()}};
   if(inside){inside=false;history.back();setTimeout(clear,400)}else clear();
 }
-function late(){const n=new Date();say(ready&&days.length&&days[0].date<today()&&n.getHours()*60+n.getMinutes()>510?'오늘 글이 아직 안 올라왔어요. 가장 최근 날짜를 보여드려요.':'')}
+function late(){const n=new Date();say(ready&&days.length&&days[0].date<today()&&n.getHours()*60+n.getMinutes()>450?'오늘 글이 아직 안 올라왔어요. 가장 최근 날짜를 보여드려요.':'')}
 const store=window.claude?.use?window.claude.use('db').catch(()=>null):Promise.resolve(null);
 const KEY='ai-log-marks',local=()=>get(KEY,{});
 const mark=(id,k)=>save(id,k==='saved'?{saved:!marks[id]?.saved}:{stage:marks[id]?.stage===k?'':k});
